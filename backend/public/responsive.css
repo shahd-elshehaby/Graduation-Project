@@ -25,6 +25,19 @@
 .lazy-bg #Do-U-Know:not(.bg-ready),
 .lazy-bg #Footer:not(.bg-ready) { background-image: none; }
 
+/* Chatbot: Arabic messages read from the right, English ones from the left */
+.chat-body .message-text,
+.chat-form .message-input { unicode-bidi: plaintext; text-align: start; }
+
+/* Phones: the open chatbot fills the screen, so the Look button steps aside */
+@media (max-width: 700px) {
+  body.show-chatbot #jumpButton { display: none; }
+}
+
+/* Log out, at the end of the menu */
+.menu-bg.change-bg { width: 700px; height: 800px; transform: translate(56%, -34%); }
+.nav__logout { margin-top: 6px; border-top: 1px solid rgba(255, 255, 255, 0.55); }
+
 /* ---------- Tablets and phones ---------- */
 @media (max-width: 1100px) {
   :root {
@@ -159,6 +172,59 @@
 
 /* ---------- Phones ---------- */
 @media (max-width: 700px) {
+  /* A slim header */
+  .header { height: 50px; padding: 0 10px; }
+  .header .logo-container img { width: 21px; height: 30px; margin-right: 7px; }
+  .header__logo { font-size: 14.5px; }
+  .header__login { margin-right: 46px; padding: 6px 11px; font-size: 13px; }
+  #menu-bar { width: 28px; height: 22px; margin: 17px 14px 0 0; }
+  .bar { height: 3px; }
+  #bar1 { transform: translateY(-3px); }
+  #bar3 { transform: translateY(3px); }
+  .change #bar1 { transform: translateY(3px) rotateZ(-45deg); }
+  .change #bar3 { transform: translateY(-3px) rotateZ(45deg); }
+  .nav { top: 52px; right: 20px; }
+  .nav li { padding: 4px 0; }
+  .nav li a { font-size: 17px; }
+  .menu-bg.change-bg { width: 560px; height: 640px; }
+  section[id] { scroll-margin-top: 50px; }
+
+  /* Main slider: lower, so the pictures are not zoomed in */
+  #Home { min-height: 0; padding-top: 50px; background-color: #1b1511; }
+  .slider { height: 78vw; }
+  .slide.s--active, .slide { height: 150vmax; }
+  .slide__inner { height: 78vw; margin-top: -39vw; }
+  .slide__content { top: auto; bottom: 14px; margin-top: 0; padding: 0; }
+  .slide__heading { margin-bottom: 4px; font-size: clamp(20px, 5.8vw, 30px); }
+  .slide__text { font-size: 14px; }
+  .slide__inner::before { background: linear-gradient(transparent 50%, rgba(0, 0, 0, 0.6)); }
+
+  /* Search: a magnifier next to the menu; a tap opens a wide box over the header */
+  .search { position: absolute; top: 50%; right: 50px; left: auto; padding: 0; transform: translateY(-50%); z-index: 2; }
+  .header.show-menu .search { display: none; }
+  .menu-bg { background: rgba(196, 168, 100, 0.97); } /* the page text must not show through the menu */
+  .search .shadow, .search .sticks, .input-container::before, .input-container::after { display: none; }
+  .input-container,
+  .input-container:focus-within {
+    width: 34px;
+    height: 34px;
+    transform: none;
+    border-radius: 20px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E") center / 21px no-repeat;
+    transition: none;
+  }
+  .search .center,
+  .input-container:focus-within .center { height: 100%; border: 0; background: none; transform: none; }
+  .search #search { width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; }
+
+  .search:focus-within,
+  .search:has(.suggestion-list.show) { left: 10px; }
+  .search:focus-within .input-container,
+  .search:has(.suggestion-list.show) .input-container { width: 100%; background-color: #fff; background-image: none; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3); }
+  .search:focus-within #search,
+  .search:has(.suggestion-list.show) #search { padding: 0 18px; opacity: 1; color: #3a2412; font-size: 16px; font-family: 'Times New Roman', Times, serif; }
+  .search .suggestion-list { top: calc(100% + 8px); left: 0; right: 0; width: auto; max-width: none; max-height: 50vh; margin: 0; transform: none; }
+
   /* One spacing system for every section */
   #Monuments, #Sunken, #Abroad { padding: 40px 0; }
   #Famous { padding: 0 0 40px; }
@@ -231,20 +297,27 @@
   #sliddeImg:checked ~ .inner_part .img { width: 100%; aspect-ratio: 4 / 3; }
   .conteent { flex: none; width: 100%; }
 
-  /* Kings and queens: portrait above the text */
-  .sliidde { min-height: 0; padding: 0 20px 28px; }
-  .sliidde.acttivve { display: flex; flex-direction: column; align-items: flex-start; }
+  /* Kings and queens: the whole portrait in a frame, then the name and the text */
+  .sliidde { min-height: 0; padding: 22px 18px 24px; }
+  .sliidde.acttivve { display: flex; flex-direction: column; align-items: center; }
+  .wwrapper { background: #fff; border: 1px solid #e3dcc9; box-shadow: 0 3px 10px rgba(60, 45, 20, 0.12); }
   .photoo {
     position: relative;
     order: -1;
-    width: calc(100% + 40px);
+    width: min(66%, calc(280px * var(--ratio, 0.78)));
     height: auto;
-    aspect-ratio: 5 / 4;
-    margin: 0 -20px 16px;
-    background-position: center 20%;
-    clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+    aspect-ratio: var(--ratio, 0.78);
+    margin-bottom: 16px;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(60, 45, 20, 0.28);
+    clip-path: none;
   }
-  .preeevv, .nexxtt { top: 33vw; padding: 12px; }
+  .hheaader { margin-bottom: 12px; padding-bottom: 8px; font-size: 1.3rem; font-weight: 700; text-align: center; color: #3a2412; }
+  .hheaader::after { height: 2px; background: hsl(48, 34%, 58%); }
+  .contteeent { width: 100%; font-size: 1rem; line-height: 1.55; color: #3d3833; }
+  .preeevv, .nexxtt { top: 150px; width: 40px; height: 40px; padding: 0; border: 1px solid #3a2412; border-radius: 50%; background: #fff; color: #3a2412; font-size: 15px; }
+  .preeevv { left: 10px; }
+  .nexxtt { right: 10px; }
 
   /* Pharaonic symbols: three in a row as on a laptop; the one that is tapped opens to full width */
   .grid-container { grid-template-columns: repeat(3, 1fr); grid-auto-flow: dense; gap: 10px; }

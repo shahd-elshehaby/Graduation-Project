@@ -42,6 +42,12 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use(requireLogin);
 app.use(express.static(path.join(__dirname, 'views'), { index: false }));
 
+// The login cookie is httpOnly, so only the server can remove it
+app.post('/api/auth/logout', (req, res) => {
+    res.clearCookie('token', { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production' });
+    res.json({ msg: 'Logged out' });
+});
+
 app.use('/api/auth', requireDb, authRoutes);
 
 // On your own computer, connect at once so the window shows if the database works.

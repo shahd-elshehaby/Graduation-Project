@@ -6,7 +6,15 @@
   function load(el) {
     if (!el || !el.dataset.bg) return;
     el.style.backgroundImage = 'url("' + encodeURI(el.dataset.bg) + '")';
+    if (el.classList.contains('photoo')) keepShape(el, encodeURI(el.dataset.bg));
     el.removeAttribute('data-bg');
+  }
+
+  // Phones: the frame of a king's picture takes the shape of the picture, so nothing is cut
+  function keepShape(el, url) {
+    const picture = new Image();
+    picture.onload = function () { el.style.setProperty('--ratio', picture.naturalWidth / picture.naturalHeight); };
+    picture.src = url;
   }
 
   function whenNear(el, callback) {
@@ -49,6 +57,18 @@
     ['Sunken', 'Abroad', 'Do-U-Know', 'Footer'].forEach(function (id) {
       const section = document.getElementById(id);
       if (section) whenNear(section, function (isNear) { if (isNear) section.classList.add('bg-ready'); });
+    });
+
+    const logoutLink = document.getElementById('logoutLink');
+    if (logoutLink) logoutLink.addEventListener('click', function (e) {
+      e.preventDefault();
+      fetch('/api/auth/logout', { method: 'POST' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('Log out failed');
+          localStorage.removeItem('token');
+          window.location.replace('/');
+        })
+        .catch(function () { alert('Could not log out. Please try again.'); });
     });
 
     // Tap a picture card to read its details, tap it again to close them
