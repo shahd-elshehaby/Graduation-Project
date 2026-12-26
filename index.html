@@ -2126,8 +2126,7 @@ const fileCancelButton = fileUploadWrapper.querySelector("#file-cancel");
 const chatbotToggler = document.querySelector("#chatbot-toggler");
 const closeChatbot = document.querySelector("#close-chatbot");
 // API setup
-const API_KEY = "AIzaSyCIuGy-zwfm3R0obgHfoQeewxPSwkyrOhU";
-const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`;
+const API_URL = "/api/chat"; // The Gemini key stays on the server
 // Initialize user message and file data
 const userData = {
   message: null,
@@ -2166,9 +2165,9 @@ const generateBotResponse = async (incomingMessageDiv) => {
     // Fetch bot response from API
     const response = await fetch(API_URL, requestOptions);
     const data = await response.json();
-    if (!response.ok) throw new Error(data.error.message);
+    if (!response.ok) throw new Error(data.error);
     // Extract and display bot's response text
-    const apiResponseText = data.candidates[0].content.parts[0].text.replace(/\*\*(.*?)\*\*/g, "$1").trim();
+    const apiResponseText = data.reply.replace(/\*\*(.*?)\*\*/g, "$1").trim();
     messageElement.innerText = apiResponseText;
     // Add bot response to chat history
     chatHistory.push({
