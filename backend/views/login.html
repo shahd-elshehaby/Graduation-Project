@@ -251,6 +251,25 @@
             font-size: 14px;
             color: #333;
         }
+
+        /* Phones: one form at a time, with the switch panel under it */
+        @media (max-width: 700px) {
+            body { height: auto; min-height: 100vh; min-height: 100svh; padding: 20px 16px 80px; }
+            .container { display: flex; flex-direction: column; min-height: 0; max-width: 420px; }
+            .form-container { position: static; width: 100%; height: auto; opacity: 1; animation: none !important; transform: none !important; }
+            .sign-up-container,
+            .container.right-panel-active .sign-in-container { display: none; }
+            .container.right-panel-active .sign-up-container { display: block; }
+            form { height: auto; padding: 36px 26px 30px; }
+            input { font-size: 16px; } /* smaller text makes iPhones zoom in */
+            .overlay-container { position: static; width: 100%; height: auto; transform: none !important; }
+            .overlay { left: 0; width: 100%; height: auto; transform: none !important; }
+            .overlay-panel { position: static; width: 100%; height: auto; padding: 26px; transform: none !important; }
+            .overlay-panel p { margin: 10px 0 18px; }
+            .overlay-left,
+            .container.right-panel-active .overlay-right { display: none; }
+            .container.right-panel-active .overlay-left { display: flex; }
+        }
     </style>
 </head>
 <body>
@@ -362,7 +381,7 @@
                     alert('Login successful!');
                     window.location.href = '/profile'; 
                 } else {
-                    alert('Login failed:' + data.msg);
+                    alert('Login failed: ' + (data.msg || data.errors[0].msg));
                 }
             })
             .catch((error) => {
@@ -392,7 +411,7 @@
                     alert('Sign up successful!');
                     window.location.href = '/profile'; 
                 } else {
-                    alert('Sign up failed ' + data.msg);
+                    alert('Sign up failed: ' + (data.msg || data.errors[0].msg));
                 }
             })
             .catch((error) => {
@@ -402,4 +421,4 @@
         });
     </script>
 </body>
-</html>
+</html>

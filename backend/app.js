@@ -5,12 +5,12 @@ if (!buffer.SlowBuffer) buffer.SlowBuffer = buffer.Buffer;
 require('dotenv').config({ path: require('path').join(__dirname, '.env') });
 const express = require('express');
 const path = require('path');
-const mongoose = require('mongoose');
 const bodyParser = require('body-parser');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
 const authRoutes = require('./routes/auth');
 const chatRoutes = require('./routes/chat');
+const { connectDb, requireDb } = require('./db');
 const { requireLogin, requireLoginApi, isLoggedIn } = require('./middleware/requireLogin');
 
 for (const name of ['MONGODB_URI', 'JWT_SECRET', 'GEMINI_API_KEY']) {
@@ -42,15 +42,13 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use(requireLogin);
 app.use(express.static(path.join(__dirname, 'views'), { index: false }));
 
-app.use('/api/auth', authRoutes);
+app.use('/api/auth', requireDb, authRoutes);
 
-mongoose.connect(process.env.MONGODB_URI)
-    .then(() => {
-        console.log('Connected to MongoDB');
-    })
-    .catch(err => {
-        console.error('Error connecting to MongoDB', err);
-    });
+// On your own computer, connect at once so the window shows if the database works.
+// On Vercel the first log in or sign up opens the connection.
+if (!process.env.VERCEL) {
+    connectDb().catch(err => console.error('Error connecting to MongoDB', err));
+}
 
 
 app.get('/profile', (req, res) => {
