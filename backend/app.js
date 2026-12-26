@@ -8,8 +8,10 @@ const path = require('path');
 const mongoose = require('mongoose');
 const bodyParser = require('body-parser');
 const cors = require('cors');
+const cookieParser = require('cookie-parser');
 const authRoutes = require('./routes/auth');
 const chatRoutes = require('./routes/chat');
+const { requireLogin, isLoggedIn } = require('./middleware/requireLogin');
 
 for (const name of ['MONGODB_URI', 'JWT_SECRET', 'GEMINI_API_KEY']) {
     if (!process.env[name]) console.warn(`Missing ${name} in backend/.env`);
@@ -18,10 +20,18 @@ for (const name of ['MONGODB_URI', 'JWT_SECRET', 'GEMINI_API_KEY']) {
 const app = express();
 
 app.use(cors());
+app.use(cookieParser());
 // Chat messages can include an image, so this route has its own larger limit
 app.use('/api/chat', bodyParser.json({ limit: '10mb' }), chatRoutes);
 app.use(bodyParser.json());
 
+// Visitors start on the guest page. The login page is /index.html
+app.get('/', (req, res) => {
+    if (isLoggedIn(req)) return res.redirect('/profile');
+    res.sendFile(path.join(__dirname, 'public', 'MainSign.html'));
+});
+
+app.use(requireLogin);
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/api/auth', authRoutes);

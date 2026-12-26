@@ -5,6 +5,7 @@ REST API and web server for the Land of Pharaohs website, built with Node.js, Ex
 ## What it does
 
 - **Sign-up and login:** validates the input, hashes passwords with bcrypt and returns a JWT that expires after one hour
+- **Protected pages:** the monument and museum pages and `/profile` open only with a valid login cookie
 - **Chatbot:** sends messages to the Google Gemini API from the server, so the API key never reaches the browser
 - **Pages:** serves the website from the `public` folder
 
@@ -16,6 +17,7 @@ REST API and web server for the Land of Pharaohs website, built with Node.js, Ex
 | `app.js` | Sets up Express, the routes and the MongoDB connection |
 | `routes/auth.js` | Sign-up and login |
 | `routes/chat.js` | Chatbot requests to Gemini |
+| `middleware/requireLogin.js` | Protects pages that need a login |
 | `models/User.js` | User schema and password hashing |
 | `public/` | Website pages, styles and images |
 

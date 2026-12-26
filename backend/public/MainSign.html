@@ -2905,7 +2905,7 @@ padding: 10px;
           the Great Sphinx, several tombs, a workers' village, and an industrial complex.</p>
       </div>
       <div class="button-wrapperr">
-        <button class="btn outline" onclick="window.location.href='Pages/The pyramids.html';" >DETAILS</button>
+        <button class="btn outline" onclick="window.location.href='Pages/The Pyramids.html';" >DETAILS</button>
       </div>
     </div>
     <div class="containerr">
@@ -4400,7 +4400,7 @@ padding: 10px;
       </div>
       <div class="modal-body">
         <button class="modal-btn login-btn" onclick="window.location.href='index.html';">Log In</button>
-        <button class="modal-btn signup-btn" onclick="window.location.href='index.html';">Sign Up</button>
+        <button class="modal-btn signup-btn" onclick="window.location.href='index.html#signup';">Sign Up</button>
       </div>
       <div class="modal-footer">
         <p>Continue exploring as a <a href="#Home" onclick="closeModal()">guest</a>.</p>
@@ -4977,6 +4977,16 @@ window.addEventListener("scroll", () => {
     showModal(); // إظهار النافذة
   }
 });
+
+// Guests must sign up before they open a monument or museum page
+document.addEventListener("click", (e) => {
+  const link = e.target.closest('[onclick*="Pages/"], [onclick*="Museums/"], a[href^="Pages/"], a[href^="Museums/"]');
+  if (link) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    showModal();
+  }
+}, true);
 
 // إغلاق النافذة عند النقر على الزر "X"
 closeModalBtn.addEventListener("click", () => {

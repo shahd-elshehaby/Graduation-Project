@@ -6,6 +6,18 @@ const User = require('../models/User');
 
 const router = express.Router();
 
+// The browser sends this cookie back, so the server knows who is logged in.
+// httpOnly keeps it out of reach of scripts on the page.
+function sendToken(res, token) {
+    res.cookie('token', token, {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production',
+        maxAge: 60 * 60 * 1000,
+    });
+    res.json({ token });
+}
+
 router.post(
     '/signup',
     [
@@ -44,7 +56,7 @@ router.post(
 
             jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: 3600 }, (err, token) => {
                 if (err) throw err;
-                res.json({ token });
+                sendToken(res, token);
             });
         } catch (err) {
             console.error(err.message);
@@ -88,7 +100,7 @@ router.post(
 
             jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: 3600 }, (err, token) => {
                 if (err) throw err;
-                res.json({ token });
+                sendToken(res, token);
             });
         } catch (err) {
             console.error(err.message);

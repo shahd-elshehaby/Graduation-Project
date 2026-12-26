@@ -319,6 +319,11 @@
             }
         });
 
+        // The guest page links here with #signup to open the Create Account side
+        if (window.location.hash === '#signup') {
+            container.classList.add("right-panel-active");
+        }
+
         signUpButton.addEventListener('click', () => {
             container.classList.add("right-panel-active");
         });
