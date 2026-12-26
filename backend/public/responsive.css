@@ -1,0 +1,186 @@
+/* Loaded last on the home page (guest and member), so it only adjusts what Main.css sets. */
+
+/* ---------- Easier to read (all screens) ---------- */
+.wrapperr h1 { color: #4a2a12; }
+
+.wrapperr p,
+.contteeent,
+.conteent .texxt,
+.ddetails .ddescc,
+.p,
+#Translation,
+#Translation .textareea,
+#Translation .output,
+#Footer .footer-col p { text-transform: none !important; }
+
+.wrapperr p::first-letter,
+.contteeent::first-letter,
+.conteent .texxt::first-letter,
+.ddetails .ddescc::first-letter,
+.p::first-letter { text-transform: uppercase; }
+
+/* Section backgrounds are downloaded when the visitor gets near them (home.js adds .bg-ready) */
+.lazy-bg #Sunken:not(.bg-ready),
+.lazy-bg #Abroad:not(.bg-ready),
+.lazy-bg #Do-U-Know:not(.bg-ready),
+.lazy-bg #Footer:not(.bg-ready) { background-image: none; }
+
+/* ---------- Tablets and phones ---------- */
+@media (max-width: 1100px) {
+  :root {
+    --cardWidth: clamp(250px, 76vw, 330px);
+    --cardGap: clamp(14px, 3vw, 28px);
+    --controlSize: clamp(42px, 8vw, 60px);
+  }
+
+  .services_taital { font-size: clamp(26px, 5.2vw, 40px); padding-left: 16px; padding-right: 16px; }
+  section[id] { scroll-margin-top: 80px; }
+
+  /* Header */
+  .header__logo { font-size: clamp(17px, 4.4vw, 24px); }
+  .header__login { white-space: nowrap; margin-right: 80px; padding: 9px 16px; }
+
+  /* Main slider */
+  .slide__content { left: 6%; right: 6%; margin-left: 0; max-width: none; }
+  .slide__heading { font-size: clamp(28px, 7.6vw, 60px); line-height: 1.2; white-space: normal; margin-bottom: 12px; }
+  .slide__text { font-size: clamp(16px, 3.8vw, 25px); white-space: normal; }
+  .slide__heading, .slide__text { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65); }
+  .slider__control { left: calc(var(--controlSize) / 2 + 10px); }
+  .slider__control--right { left: calc(100% - var(--controlSize) / 2 - 10px); }
+  .slider__control-line { left: 38%; }
+  .slider__control--right .slider__control-line { left: 61%; }
+
+  /* Monuments and Antiquities abroad: the same row of cards as on a laptop, moved by swiping */
+  #Monuments, #Abroad { height: auto; padding: 60px 0; }
+  .cd-containerr,
+  .carrdd-ccontainerr {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 20px calc((100% - var(--cardWidth)) / 2) 45px;
+    gap: var(--cardGap);
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: stretch;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .cd-containerr::-webkit-scrollbar,
+  .carrdd-ccontainerr::-webkit-scrollbar { display: none; }
+
+  .containerr { display: none; }
+  .containerr.active {
+    display: flex;
+    flex: 0 0 var(--cardWidth);
+    min-width: 0;
+    height: auto;
+    justify-content: space-between;
+    padding: clamp(18px, 5vw, 34px);
+    scroll-snap-align: center;
+  }
+  .banner-image { height: auto; aspect-ratio: 1 / 1; }
+  .wrapperr h1 { font-size: clamp(1.35rem, 5.6vw, 1.9rem) !important; }
+  .wrapperr p { margin: 10px 0; }
+
+  .carrrdd {
+    flex: 0 0 var(--cardWidth);
+    width: var(--cardWidth);
+    height: auto;
+    aspect-ratio: 325 / 450;
+    scroll-snap-align: center;
+  }
+  .ddetails { padding: 1.1em 1.1em 1.3em; }
+  .ddetails h1 { font-size: clamp(1.1rem, 4.6vw, 1.5rem); }
+  .ddetails .ddescc { max-height: calc(var(--cardWidth) * 0.7); }
+  .navvigation-buuttons { margin-top: 0; position: relative; }
+  #Abroad > .services_taital { margin-top: 10px !important; }
+
+  /* Sunken monuments */
+  #Sunken { height: auto; flex-direction: column; padding: 60px 0; background-size: cover; background-position: center; }
+  #Sunken > .services_taital { margin-bottom: 30px !important; }
+  .Carddd { position: relative; display: grid; width: 92%; height: auto; padding: 26px; }
+  .Carddd .inner_part {
+    position: relative;
+    grid-area: 1 / 1;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    gap: 28px;
+  }
+  .inner_part .img,
+  #sliddeImg:checked ~ .inner_part .img { width: 38%; height: auto; aspect-ratio: 1 / 1; }
+  .img img { object-fit: cover; }
+  .conteent { flex: 1; width: auto; min-width: 0; margin-left: 0; padding: 0; }
+  .conteent .tittle { font-size: clamp(21px, 4vw, 30px); margin-bottom: 12px; }
+  .conteent .texxt { font-size: clamp(16px, 2.3vw, 19px); margin-bottom: 18px; text-align: left; }
+  .sliddeerr { position: static; grid-area: 2 / 1; transform: none; justify-self: center; padding-top: 24px; }
+  .sliddeerr .slidde { width: clamp(34px, 9vw, 50px); }
+
+  /* Kings and queens */
+  #Famous { height: auto; margin-top: 0 !important; padding: 30px 0 70px; }
+  .first_page { width: 100%; }
+  .wwrapper { position: relative; width: 94%; height: auto; }
+  .sliidder { height: auto; }
+  .sliidde { position: relative; height: auto; min-height: 520px; padding: 40px 50% 40px 60px; display: none; }
+  .sliidde.acttivve { display: block; animation: fadeIn 0.6s ease-out; }
+  .hheaader { position: relative; top: 0; left: 0; display: inline-block; font-size: clamp(1.4rem, 3.4vw, 2.2rem); white-space: normal; padding-bottom: 6px; margin-bottom: 16px; }
+  .hheaader::after { height: 2px; }
+  .contteeent { position: static; width: auto; font-size: clamp(1rem, 1.9vw, 1.2rem); line-height: 1.45; }
+
+  /* Pharaonic symbols */
+  #Symbols { height: auto !important; }
+  .grid-container { gap: 14px; width: 100%; }
+  .card-container { height: clamp(340px, 48vw, 500px); }
+  .card .content { padding: 16px; gap: 12px; }
+  .card .content .heading { font-size: clamp(20px, 3vw, 32px); }
+
+  /* Do you know */
+  main { padding: 0 5% 40px; }
+
+  /* Translation */
+  #Translation { height: auto; padding: 60px 5% !important; }
+  .translate { width: 100%; height: auto; }
+  .coontain { margin-top: 30px; }
+}
+
+/* ---------- Tablets: all three cards side by side, sized to the screen ---------- */
+@media (min-width: 701px) and (max-width: 1100px) {
+  :root { --cardWidth: clamp(205px, 29vw, 325px); --cardGap: 2vw; }
+  .cd-containerr,
+  .carrdd-ccontainerr { padding-left: 2%; padding-right: 2%; justify-content: center; }
+  .containerr.active { padding: 2.4vw; }
+  .wrapperr h1 { font-size: clamp(1.1rem, 2.4vw, 1.8rem) !important; }
+  .ddetails h1 { font-size: clamp(1rem, 2.2vw, 1.5rem); }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 700px) {
+  /* Sunken monuments: picture above the text */
+  .Carddd { padding: 18px 18px 22px; }
+  .Carddd .inner_part { flex-direction: column; justify-content: flex-start; gap: 18px; }
+  .inner_part .img,
+  #sliddeImg:checked ~ .inner_part .img { width: 100%; aspect-ratio: 4 / 3; }
+  .conteent { flex: none; width: 100%; }
+
+  /* Kings and queens: portrait above the text */
+  .sliidde { min-height: 0; padding: 0 20px 28px; }
+  .sliidde.acttivve { display: flex; flex-direction: column; align-items: flex-start; }
+  .photoo {
+    position: relative;
+    order: -1;
+    width: calc(100% + 40px);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin: 0 -20px 18px;
+    background-position: center 20%;
+    clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+  }
+  .preeevv, .nexxtt { top: 42vw; }
+
+  /* Pharaonic symbols: one full-width card per row */
+  .grid-container { grid-template-columns: 1fr; gap: 20px; }
+  .card-container { height: clamp(360px, 105vw, 500px); }
+  .card .content .heading { font-size: 24px; }
+}
