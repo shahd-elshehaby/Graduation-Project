@@ -8,7 +8,7 @@
     <link rel="icon" href="Icon.png" type="image/png">
 
     <style>
-        @import url('https://fonts.googleapis.com/css?family=Montserrat:400,800');
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@400;800&display=swap');
 
         * {
             box-sizing: border-box;
@@ -252,23 +252,39 @@
             color: #333;
         }
 
-        /* Phones: one form at a time, with the switch panel under it */
+        /* Phones: one small card in the colours of the site, one form at a time */
         @media (max-width: 700px) {
-            body { height: auto; min-height: 100vh; min-height: 100svh; padding: 20px 16px 80px; }
-            .container { display: flex; flex-direction: column; min-height: 0; max-width: 420px; }
+            body { height: auto; min-height: 100vh; min-height: 100svh; padding: 24px 0; background-color: #1b1511; }
+            body::before { content: ''; position: fixed; inset: 0; background: rgba(27, 21, 17, 0.55); }
+            .container { display: flex; flex-direction: column; width: calc(100% - 48px); max-width: 350px; min-height: 0; padding: 26px 24px 20px; border-radius: 20px; background: #fbf8f0; opacity: 1; }
+            .container::before { content: ''; width: 34px; height: 48px; margin: 0 auto 10px; background: url("Icon.png") center / contain no-repeat; }
             .form-container { position: static; width: 100%; height: auto; opacity: 1; animation: none !important; transform: none !important; }
             .sign-up-container,
             .container.right-panel-active .sign-in-container { display: none; }
             .container.right-panel-active .sign-up-container { display: block; }
-            form { height: auto; padding: 36px 26px 30px; }
-            input { font-size: 16px; } /* smaller text makes iPhones zoom in */
-            .overlay-container { position: static; width: 100%; height: auto; transform: none !important; }
-            .overlay { left: 0; width: 100%; height: auto; transform: none !important; }
-            .overlay-panel { position: static; width: 100%; height: auto; padding: 26px; transform: none !important; }
-            .overlay-panel p { margin: 10px 0 18px; }
+
+            form { height: auto; padding: 0; background: none; }
+            form h1 { margin-bottom: 16px; font-family: 'Cinzel', serif; font-size: 24px; color: #3a2412; }
+            form br, form span { display: none; }
+            input { height: 46px; margin: 0 0 12px; padding: 0 15px; border: 1px solid #ddd3bd; border-radius: 12px; background: #fff; color: #3a2412; font-size: 16px; } /* smaller text makes iPhones zoom in */
+            input:focus { outline: none; border-color: #986521; box-shadow: 0 0 0 3px rgba(152, 101, 33, 0.15); }
+            .remember-me { align-self: flex-start; margin: 0 0 14px; }
+            .remember-me input { width: 17px; height: 17px; margin: 0 8px 0 0; accent-color: #986521; }
+            form button { width: 100%; height: 46px; padding: 0; border: 0; border-radius: 12px; background: #986521; font-size: 14px; }
+
+            .overlay-container { position: static; width: 100%; height: auto; margin-top: 18px; overflow: visible; transform: none !important; }
+            .overlay { left: 0; width: 100%; height: auto; background: none; transform: none !important; }
+            .overlay-panel { position: static; flex-direction: row; gap: 6px; width: 100%; height: auto; padding: 14px 0 0; border-top: 1px solid #e6dcc6; color: #6b5a45; font-size: 14px; transform: none !important; }
+            .overlay-panel h1, .overlay-panel p { display: none; }
             .overlay-left,
             .container.right-panel-active .overlay-right { display: none; }
             .container.right-panel-active .overlay-left { display: flex; }
+            .overlay-right::before { content: 'New here?'; }
+            .overlay-left::before { content: 'Already have an account?'; }
+            button.ghost { padding: 6px 2px; border: 0; color: #986521; font-size: 14px; letter-spacing: 0; text-transform: none; text-decoration: underline; }
+
+            .back-button { position: relative; bottom: auto; left: auto; margin: 16px 0 0; padding: 8px 14px; background: none; color: #fff; font-weight: normal; }
+            .back-button::before { content: 'Continue as '; }
         }
     </style>
 </head>
