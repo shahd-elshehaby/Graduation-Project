@@ -71,6 +71,49 @@
         .catch(function () { alert('Could not log out. Please try again.'); });
     });
 
+    // Translation: the signs appear while the visitor writes, each one above its letter
+    const nameInput = document.getElementById('tr-input');
+    const signs = document.getElementById('tr-signs');
+    const copySigns = document.getElementById('copySigns');
+    function showSigns() {
+      const letters = Array.from(nameInput.value).filter(function (c) { return hieroglyphMap[c] || c === ' '; });
+      const empty = !letters.some(function (c) { return c !== ' '; });
+      const shown = empty ? Array.from('Pharaoh') : letters;
+      signs.replaceChildren();
+      signs.classList.toggle('is-example', empty);
+      shown.join('').trim().split(/ +/).forEach(function (word) {
+        const cartouche = document.createElement('div');
+        cartouche.className = 'tr-cartouche';
+        Array.from(word).forEach(function (letter) {
+          const sign = document.createElement('span');
+          const glyph = document.createElement('b');
+          const latin = document.createElement('small');
+          glyph.textContent = hieroglyphMap[letter];
+          latin.textContent = letter.toUpperCase();
+          sign.append(glyph, latin);
+          cartouche.append(sign);
+        });
+        signs.append(cartouche);
+      });
+      copySigns.disabled = empty;
+      copySigns.textContent = 'Copy';
+    }
+    if (nameInput && signs && copySigns) {
+      nameInput.addEventListener('input', showSigns);
+      document.querySelectorAll('.tr-examples button').forEach(function (button) {
+        button.addEventListener('click', function () { nameInput.value = button.textContent; showSigns(); });
+      });
+      copySigns.addEventListener('click', function () {
+        const text = Array.from(signs.querySelectorAll('.tr-cartouche')).map(function (word) {
+          return Array.from(word.querySelectorAll('b')).map(function (b) { return b.textContent; }).join('');
+        }).join(' ');
+        navigator.clipboard.writeText(text)
+          .then(function () { copySigns.textContent = 'Copied'; })
+          .catch(function () { copySigns.textContent = 'Could not copy'; });
+      });
+      showSigns();
+    }
+
     // Tap a picture card to read its details, tap it again to close them
     document.querySelectorAll('.carrrdd, .card').forEach(function (card) {
       card.addEventListener('click', function () {

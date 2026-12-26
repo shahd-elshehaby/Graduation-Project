@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link rel="icon" href="Icon.png" type="image/png">
   <link rel="stylesheet" href="Main.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Egyptian+Hieroglyphs&display=swap">
   <link rel="stylesheet" href="/responsive.css">
   <script src="/home.js"></script>
 </head>
@@ -1775,6 +1776,7 @@
 
 <center><section id="Translation" class="animate-section" style="padding-top: 90px;">
   <h1 class="services_taital">Translation <hr class="custom-hr"></h1>
+  <!-- Laptops and tablets -->
   <div class="translate">
   <p>
     The hieroglyphic script is the oldest form of Egyptian writing, derived from two Greek words meaning "sacred carving." It consists of pictorial and phonetic signs divided into three groups: uniliteral, biliteral, and triliteral, along with non-phonetic grammatical markers.
@@ -1785,6 +1787,28 @@
     <button class= "translate-btn" onclick="translateToHieroglyphs()">Translate</button>
     <div class="output" id="translated-text">The translated text will appear here...</div>
 </div></div>
+  <!-- Phones -->
+  <div class="tr-phone">
+  <p class="tr-intro">
+    The hieroglyphic script is the oldest form of Egyptian writing, derived from two Greek words meaning "sacred carving." It consists of pictorial and phonetic signs divided into three groups: uniliteral, biliteral, and triliteral, along with non-phonetic grammatical markers.
+  </p>
+  <div class="tr-card">
+    <div class="tr-write">
+      <h2>Write your name like the Pharaohs</h2>
+      <textarea id="tr-input" maxlength="60" rows="2" placeholder="Write a name or a word in English..." aria-label="Name or word in English"></textarea>
+      <div class="tr-examples">
+        <span>Try:</span>
+        <button type="button">Cleopatra</button>
+        <button type="button">Ramses</button>
+        <button type="button">Egypt</button>
+      </div>
+    </div>
+    <div class="tr-stone">
+      <div class="tr-signs" id="tr-signs" aria-live="polite"></div>
+      <button type="button" class="tr-copy" id="copySigns">Copy</button>
+    </div>
+  </div>
+  </div>
 </section></center>
 
 <section id="Footer" >
@@ -2431,6 +2455,8 @@ const hieroglyphMap = {
             // عرض النص المترجم باستخدام قالب النص (Template Literals)
             document.getElementById('translated-text').innerHTML = `<div class="hieroglyphs">${translatedText}</div>`;
         }
+
+        
 
 
 

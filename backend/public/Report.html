@@ -96,9 +96,39 @@
         .slide.active {
             opacity: 1;
         }
+
+        /* Ordinary letters are easier to read than a capital on each word */
+        body { text-transform: none; }
+
+        .report-home { display: none; }
+
+        /* Phones: a dark opening, then one card for each part */
+        @media (max-width: 800px) {
+            body { background: #efe9dc; }
+            .container { margin: 0; padding: 0 0 28px; background: none; box-shadow: none; border-radius: 0; }
+            .report-home { display: block; position: absolute; top: 14px; left: 14px; z-index: 1; padding: 7px 15px; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 20px; background: rgba(27, 21, 17, 0.45); color: #fff; font-size: 14px; text-decoration: none; }
+            h1 { display: flex; align-items: flex-end; box-sizing: border-box; width: 100%; min-height: 270px; margin: 0; padding: 70px 20px 24px; background: linear-gradient(rgba(27, 21, 17, 0.35), rgba(27, 21, 17, 0.92)), url('1.jpg') center / cover; color: #fff; font-size: clamp(1.3rem, 5.8vw, 1.9rem); line-height: 1.35; text-align: left; }
+            .row { flex-direction: column; align-items: stretch; box-sizing: border-box; width: calc(100% - 28px); margin: 14px 14px 0; padding: 20px 18px; border-radius: 16px; background: #fff; box-shadow: 0 3px 12px rgba(60, 45, 20, 0.12); }
+            .text-column { flex: none; margin: 0; }
+            h3 { margin: 0 0 14px; padding-bottom: 10px; border-bottom: 2px solid hsl(48, 34%, 58%); font-family: 'Cinzel', serif; font-size: 1.1rem; line-height: 1.4; color: #3a2412; }
+            p { width: 100%; margin: 0; font-size: 1rem; line-height: 1.65; text-align: left; color: #453d34; }
+            p b { color: #8b4513; }
+            .slider-container { flex: none; width: 100%; max-width: none; height: auto !important; margin: 18px 0 0; }
+            .slider { width: 100% !important; height: auto !important; aspect-ratio: 4 / 3; border-radius: 12px; background: #f3eee2; }
+            .slide { width: 100% !important; height: 100% !important; top: 0 !important; left: 0 !important; }
+            .slide img { object-fit: contain; }
+            .row:first-of-type .slider { aspect-ratio: 3 / 1; }
+
+            /* Each claim with the evidence under it */
+            .claim, .evidence { display: block; padding: 12px 14px; }
+            .claim { margin-top: 14px; border-radius: 12px 12px 0 0; background: #f6e9dd; }
+            .evidence { border-radius: 0 0 12px 12px; background: #f1efe2; }
+            .claim + br, .evidence + br, .evidence + br + br { display: none; }
+        }
     </style>
 </head>
 <body>
+    <a href="/" class="report-home">&#8592; Home</a>
 
     <div class="container">
         <h1> The Threat of the Afrocentric Movement and Its Impact on Egyptian Identity</h1>
@@ -135,7 +165,7 @@
                   <b>Modern Evolution and Alliances:</b><br>
                   Over time, the movement built alliances with American lobbying groups and certain political entities, leveraging victimhood narratives to manipulate historical discourse for political ends.<br>
                   <br>
-                  A notable example is the attempted <b>“Back to Roots” conference </b>in Aswan in 2022, funded by American-Jewish groups, which promoted political demands related to the "right of return for ancestors" and sought to redefine Egypt’s national identity.
+                  A notable example is the attempted <b>“Back to Roots” conference </b>in Aswan in 2022, which promoted political demands related to the "right of return for ancestors" and sought to redefine Egypt’s national identity.
                                   </p>
             </div>
             <div class="slider-container">
@@ -152,18 +182,15 @@
             <div class="text-column">
                 
                     <h3>3. Core Claims vs. Scientific and Historical Evidence</h3>
-                    <p>Claim: Ancient Egyptians were entirely Black Africans.
-
-                        <br>Evidence: Genetic studies, including a 2017 study published in Nature, show that the DNA of ancient Egyptian mummies is genetically closer to populations from the Near East and southern Europe, rather than sub-Saharan Africa.
-                        <br><br>Claim: Egyptian civilization was built exclusively by a Black African population.
-                        
-                        <br>Evidence: Temple inscriptions, wall paintings, and statues consistently depict ancient Egyptians with light brown (wheat-colored) skin, clearly distinct from the darker-skinned Nubians, demonstrating the diversity of ancient Egyptian society.
-                        <br><br>Claim: Egyptian history was deliberately falsified by Europeans to erase its African origins.
-                        
-                        <br>Evidence: The intentional breaking of noses on some statues was part of ancient Egyptian religious and spiritual practices meant to "deactivate" their powers. There is no evidence this was a racially motivated act by European scholars.
-                        <br><br>Claim: Cleopatra was of Black African descent.
-                        
-                        <br>Evidence: Archaeological and historical records confirm Cleopatra descended from the Ptolemaic dynasty, which was of Greek-Macedonian origin. Her depictions on ancient coins and statues consistently show European facial features.</p>
+                    <p><span class="claim"><b>Claim:</b> Ancient Egyptians were entirely Black Africans.</span>
+                        <br><span class="evidence"><b>Evidence:</b> Genetic studies, including a 2017 study published in Nature, show that the DNA of ancient Egyptian mummies is genetically closer to populations from the Near East and southern Europe, rather than sub-Saharan Africa.</span>
+                        <br><br><span class="claim"><b>Claim:</b> Egyptian civilization was built exclusively by a Black African population.</span>
+                        <br><span class="evidence"><b>Evidence:</b> Temple inscriptions, wall paintings, and statues consistently depict ancient Egyptians with light brown (wheat-colored) skin, clearly distinct from the darker-skinned Nubians, demonstrating the diversity of ancient Egyptian society.</span>
+                        <br><br><span class="claim"><b>Claim:</b> Egyptian history was deliberately falsified by Europeans to erase its African origins.</span>
+                        <br><span class="evidence"><b>Evidence:</b> The intentional breaking of noses on some statues was part of ancient Egyptian religious and spiritual practices meant to "deactivate" their powers. There is no evidence this was a racially motivated act by European scholars.</span>
+                        <br><br><span class="claim"><b>Claim:</b> Cleopatra was of Black African descent.</span>
+                        <br><span class="evidence"><b>Evidence:</b> Archaeological and historical records confirm Cleopatra descended from the Ptolemaic dynasty, which was of Greek-Macedonian origin. Her depictions on ancient coins and statues consistently show European facial features.</span>
+                        </p>
                 
             </div>
             <div class="slider-container">
@@ -245,8 +272,6 @@
             <div class="slider-container" style="height: 400px;">
                 <div class="slider" >
                     <div class="slide active" style="height: auto;width: 300px; left: 50px;"><img src="Report/6.jpeg" alt="Image 1"></div>
-                    <div class="slide"><img src="Report/6.1.jpeg" alt="Image 2"></div>
-                    <div class="slide"style="top:100px ;width: auto;height:240px;"><img src="Report/6.2.jpeg" alt="Image 3" ></div>
                 </div>
             </div>
         </div>
@@ -321,4 +346,4 @@
         });
     </script>
 </body>
-</html>
+</html>

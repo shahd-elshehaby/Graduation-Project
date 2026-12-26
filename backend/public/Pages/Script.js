@@ -74,3 +74,6 @@ if (revealTop < windowHeight - revealPoint) {
 }
 });
 });
+
+// Show what is already on the screen, before the first scroll
+window.addEventListener('load', () => document.dispatchEvent(new Event('scroll')));

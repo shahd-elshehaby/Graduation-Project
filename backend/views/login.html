@@ -394,7 +394,6 @@
                 console.log('Success:', data);
                 if (data.token) {
                     localStorage.setItem('token', data.token); // حفظ التوكن في localStorage
-                    alert('Login successful!');
                     window.location.href = '/profile'; 
                 } else {
                     alert('Login failed: ' + (data.msg || data.errors[0].msg));
@@ -424,7 +423,6 @@
                 console.log('Success:', data);
                 if (data.token) {
                     localStorage.setItem('token', data.token); // حفظ التوكن في localStorage
-                    alert('Sign up successful!');
                     window.location.href = '/profile'; 
                 } else {
                     alert('Sign up failed: ' + (data.msg || data.errors[0].msg));
