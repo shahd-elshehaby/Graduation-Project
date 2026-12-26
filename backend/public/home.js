@@ -111,7 +111,8 @@
           .then(function () { copySigns.textContent = 'Copied'; })
           .catch(function () { copySigns.textContent = 'Could not copy'; });
       });
-      showSigns();
+      // If the page's own script stopped early (the emoji library did not load), the rest below must still work
+      try { showSigns(); } catch (err) { console.error(err); }
     }
 
     // Tap a picture card to read its details, tap it again to close them

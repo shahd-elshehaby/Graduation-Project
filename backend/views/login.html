@@ -340,16 +340,15 @@
         const signInButton = document.getElementById('signIn');
         const container = document.getElementById('container');
         const emailInput = document.getElementById('email');
-        const passwordInput = document.getElementById('password');
         const rememberMeCheckbox = document.getElementById('rememberMe');
 
         // استرجاع البيانات عند تحميل الصفحة
         window.addEventListener('load', () => {
+            localStorage.removeItem('rememberedPassword'); // older versions of this page saved the password here
             const savedEmail = localStorage.getItem('rememberedEmail');
-            const savedPassword = localStorage.getItem('rememberedPassword');
-            if (savedEmail && savedPassword) {
+
+            if (savedEmail) {
                 emailInput.value = savedEmail;
-                passwordInput.value = savedPassword;
                 rememberMeCheckbox.checked = true; // تفعيل "Remember Me" تلقائيًا
             }
         });
@@ -373,13 +372,11 @@
             const password = this.password.value;
             const rememberMe = this.rememberMe.checked;
 
-            // تخزين البريد الإلكتروني وكلمة المرور إذا تم تفعيل "Remember Me"
+            // Remember only the email, never the password
             if (rememberMe) {
                 localStorage.setItem('rememberedEmail', email);
-                localStorage.setItem('rememberedPassword', password);
             } else {
-                localStorage.removeItem('rememberedEmail'); // حذف البيانات إذا لم يتم تفعيله
-                localStorage.removeItem('rememberedPassword');
+                localStorage.removeItem('rememberedEmail');
             }
 
             fetch('/api/auth/login', {
