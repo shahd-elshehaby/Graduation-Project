@@ -2535,7 +2535,7 @@ padding: 10px;
     </nav>
   </div>
   <div class="menu-bg" id="menu-bg"></div>
-  <button class="header__login" id="loginButton"onclick="window.location.href='index.html';">Log In</button>
+  <button class="header__login" id="loginButton"onclick="window.location.href='/login';">Log In</button>
 </header>
 <section id="Home">
   <div class="slider">
@@ -4399,8 +4399,8 @@ padding: 10px;
         <p>Unlock exclusive content by signing in or creating an account.</p>
       </div>
       <div class="modal-body">
-        <button class="modal-btn login-btn" onclick="window.location.href='index.html';">Log In</button>
-        <button class="modal-btn signup-btn" onclick="window.location.href='index.html#signup';">Sign Up</button>
+        <button class="modal-btn login-btn" onclick="window.location.href='/login';">Log In</button>
+        <button class="modal-btn signup-btn" onclick="window.location.href='/login#signup';">Sign Up</button>
       </div>
       <div class="modal-footer">
         <p>Continue exploring as a <a href="#Home" onclick="closeModal()">guest</a>.</p>
@@ -4978,9 +4978,9 @@ window.addEventListener("scroll", () => {
   }
 });
 
-// Guests must sign up before they open a monument or museum page
+// Guests must sign up before they open a monument or museum page, or use the chatbot
 document.addEventListener("click", (e) => {
-  const link = e.target.closest('[onclick*="Pages/"], [onclick*="Museums/"], a[href^="Pages/"], a[href^="Museums/"]');
+  const link = e.target.closest('#chatbot-toggler, [onclick*="Pages/"], [onclick*="Museums/"], a[href^="Pages/"], a[href^="Museums/"]');
   if (link) {
     e.preventDefault();
     e.stopImmediatePropagation();

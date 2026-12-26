@@ -7,7 +7,7 @@ REST API and web server for the Land of Pharaohs website, built with Node.js, Ex
 - **Sign-up and login:** validates the input, hashes passwords with bcrypt and returns a JWT that expires after one hour
 - **Protected pages:** the monument and museum pages and `/profile` open only with a valid login cookie
 - **Chatbot:** sends messages to the Google Gemini API from the server, so the API key never reaches the browser
-- **Pages:** serves the website from the `public` folder
+- **Pages:** serves the website pages from `views` and the images, styles and scripts from `public`
 
 ## Structure
 
@@ -19,7 +19,8 @@ REST API and web server for the Land of Pharaohs website, built with Node.js, Ex
 | `routes/chat.js` | Chatbot requests to Gemini |
 | `middleware/requireLogin.js` | Protects pages that need a login |
 | `models/User.js` | User schema and password hashing |
-| `public/` | Website pages, styles and images |
+| `views/` | Website pages |
+| `public/` | Images, styles and scripts |
 
 ## API
 
@@ -40,6 +41,8 @@ Returns `{ "token": "..." }`. Returns status 400 if the input is not valid or th
 Returns `{ "token": "..." }`. Returns status 400 if the email or password is wrong.
 
 ### `POST /api/chat`
+
+Needs the login cookie. Returns status 401 without it.
 
 ```json
 { "contents": [{ "role": "user", "parts": [{ "text": "Who built the Great Pyramid?" }] }] }

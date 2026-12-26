@@ -26,7 +26,13 @@ function requireLogin(req, res, next) {
     // Do not let the browser show a saved copy after the login expires
     res.set('Cache-Control', 'no-store');
     if (isLoggedIn(req)) return next();
-    res.redirect('/index.html');
+    res.redirect('/login');
 }
 
-module.exports = { requireLogin, isLoggedIn };
+// For API routes: answers with an error instead of sending the user to another page
+function requireLoginApi(req, res, next) {
+    if (isLoggedIn(req)) return next();
+    res.status(401).json({ error: 'Please log in to use the chatbot' });
+}
+
+module.exports = { requireLogin, requireLoginApi, isLoggedIn };
