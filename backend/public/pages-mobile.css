@@ -62,7 +62,7 @@
   .con .card .back,
   .con .card:hover .front,
   .con .card:hover .back { position: static; width: 100%; border-radius: 0; transform: none; backface-visibility: visible; transition: none; }
-  .con .card .front { height: 230px; padding: 10px; background-color: #211d1b; background-size: contain; background-repeat: no-repeat; background-origin: content-box; }
+  .con .card .front { height: 230px; padding: 10px; background-color: #f4efe2; background-size: contain; background-repeat: no-repeat; background-origin: content-box; }
   .con .card .front p { display: none; }
   .con .card .back { display: block; height: auto; padding: 14px 16px 16px; text-align: left; }
   .con .card .back p { margin: 0 0 7px; font-size: 0.95rem; font-weight: normal; line-height: 1.45; color: #3d3833; }
@@ -111,8 +111,10 @@
 @media (max-width: 700px) {
   .con { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 12px; padding: 0 16px 10px; overflow: visible; }
   .con .heading { position: relative; width: 100%; margin-bottom: 8px; font-size: 1.4rem; }
-  .con .card { display: grid; grid-template-columns: 125px 1fr; width: 100%; min-height: 165px; flex: none; }
-  .con .card .front { height: 100%; min-height: 165px; padding: 6px; }
+  .con .card { display: grid; grid-template-columns: 138px 1fr; width: 100%; min-height: 150px; flex: none; }
+  /* Each picture keeps its own shape (MuseumScript.js sets --ratio), so the whole piece is seen */
+  .con .card .front,
+  .con .card:hover .front { align-self: center; width: auto; height: auto; margin: 10px 0 10px 10px; padding: 0; aspect-ratio: var(--ratio, 0.8); border-radius: 10px; background-color: transparent; background-size: cover; background-position: center; }
   .con .card .back { align-self: center; padding: 12px 14px; }
   .con .card .back::before { margin-bottom: 7px; padding-bottom: 6px; font-size: 0.92rem; }
   .con .card .back p { margin: 0 0 4px; font-size: 0.88rem; line-height: 1.4; }

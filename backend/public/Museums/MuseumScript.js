@@ -135,6 +135,14 @@ document.addEventListener('DOMContentLoaded', () => {
 document.querySelectorAll('.con .card').forEach(card => {
     const details = card.querySelector('.back > div');
     if (details && details.scrollHeight > details.clientHeight + 4) card.classList.add('long');
+    // Give the picture box the shape of its picture, so nothing important is cut
+    const front = card.querySelector('.front');
+    const picture = new Image();
+    picture.onload = () => {
+        const ratio = picture.naturalWidth / picture.naturalHeight;
+        front.style.setProperty('--ratio', Math.min(Math.max(ratio, 0.55), 1.45));
+    };
+    picture.src = getComputedStyle(front).backgroundImage.replace(/^url\(["']?|["']?\)$/g, '');
     card.addEventListener('click', e => {
         e.preventDefault(); // the "#!" link would add to the address and history
         card.classList.toggle('open');
