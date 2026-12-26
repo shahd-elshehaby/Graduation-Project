@@ -51,6 +51,15 @@
       if (section) whenNear(section, function (isNear) { if (isNear) section.classList.add('bg-ready'); });
     });
 
+    // Tap a picture card to read its details, tap it again to close them
+    document.querySelectorAll('.carrrdd, .card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        const open = card.classList.contains('open');
+        document.querySelectorAll('.carrrdd.open, .card.open').forEach(function (other) { other.classList.remove('open'); });
+        card.classList.toggle('open', !open);
+      });
+    });
+
     [['.cd-containerr', ['prevBtn', 'nextBtn']], ['.carrdd-ccontainerr', ['PrevvBtnn', 'NextBtnn']]].forEach(function (pair) {
       const row = document.querySelector(pair[0]);
       pair[1].forEach(function (id) {

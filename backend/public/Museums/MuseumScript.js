@@ -130,3 +130,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 });
+
+// Phones: a piece with long details shows the first lines, a tap opens the rest
+document.querySelectorAll('.con .card').forEach(card => {
+    const details = card.querySelector('.back > div');
+    if (details && details.scrollHeight > details.clientHeight + 4) card.classList.add('long');
+    card.addEventListener('click', e => {
+        e.preventDefault(); // the "#!" link would add to the address and history
+        card.classList.toggle('open');
+    });
+});

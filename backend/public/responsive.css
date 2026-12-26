@@ -37,8 +37,10 @@
   section[id] { scroll-margin-top: 80px; }
 
   /* Header */
-  .header__logo { font-size: clamp(17px, 4.4vw, 24px); }
-  .header__login { white-space: nowrap; margin-right: 80px; padding: 9px 16px; }
+  .header { padding: 7px 10px; }
+  .header__logo { font-size: clamp(15px, 4.2vw, 24px); white-space: nowrap; }
+  #menu-bar { margin-top: 22px; }
+  .header__login { white-space: nowrap; margin-right: 68px; padding: 8px 12px; font-size: 14px; }
 
   /* Main slider */
   .slide__content { left: 6%; right: 6%; margin-left: 0; max-width: none; }
@@ -157,6 +159,71 @@
 
 /* ---------- Phones ---------- */
 @media (max-width: 700px) {
+  /* One spacing system for every section */
+  #Monuments, #Sunken, #Abroad { padding: 40px 0; }
+  #Famous { padding: 0 0 40px; }
+  .services_taital { margin-bottom: 20px; padding: 0 16px; font-size: 24px; line-height: 1.35; }
+  .services_taital .custom-hr { width: 64px !important; height: 3px; margin: 10px auto 0; }
+  #Sunken > .services_taital { margin-bottom: 20px !important; }
+  #Abroad > .services_taital { margin-top: 0 !important; }
+  .Carddd, .wwrapper { width: calc(100% - 32px); }
+  .containerr.active, .carrrdd, .Carddd, .wwrapper, .ca, .card-container { border-radius: 14px; }
+  .wwrapper { overflow: hidden; }
+
+  /* Monuments and Antiquities abroad: picture on one side, name and text next to it */
+  .cd-containerr,
+  .carrdd-ccontainerr { flex-direction: column; align-items: stretch; gap: 12px; padding: 0 16px; overflow: visible; }
+
+  .containerr.active {
+    display: grid;
+    grid-template-columns: 118px 1fr;
+    flex: none;
+    width: 100%;
+    padding: 0;
+    align-items: center;
+    align-content: center;
+    text-align: left;
+    background: #fff;
+    border: 1px solid #e3dcc9;
+    box-shadow: 0 3px 10px rgba(60, 45, 20, 0.12);
+    overflow: hidden;
+  }
+  .containerr:hover { transform: none; }
+  .wrapperr { display: contents; }
+  .banner-image { grid-row: 1 / 4; height: 100%; min-height: 138px; aspect-ratio: auto; border: 0; border-radius: 0; }
+  .wrapperr h1 { grid-column: 2; margin: 12px 12px 0; font-size: 15px !important; line-height: 1.3; }
+  .wrapperr h1 br, .wrapperr p br { display: none; }
+  .wrapperr p { grid-column: 2; margin: 4px 12px 0; text-align: left; font-size: 14px; font-weight: normal; line-height: 1.4; }
+  .button-wrapperr { grid-column: 2; margin: 8px 12px 12px; }
+  .btn { padding: 7px 15px; font-size: 0.72rem; letter-spacing: 1px; }
+  .nnavigation-buttons, .navvigation-buuttons { margin-top: 18px; }
+  .nn-btn, .nnavv-btnn { padding: 6px 16px; font-size: 1.2rem; }
+
+  .carrrdd[style*="block"] {
+    display: grid !important;
+    grid-template-columns: 118px 1fr;
+    flex: none;
+    width: 100%;
+    aspect-ratio: auto;
+    min-height: 150px;
+    background: rgba(24, 18, 12, 0.88);
+    border: 1px solid rgba(235, 209, 136, 0.35);
+  }
+  .posteerr { min-height: 150px; }
+  .carrrdd:hover .posteerr img { transform: none; filter: none; }
+  .carrrdd .ddetails { position: static; align-self: center; padding: 12px; background: none; backdrop-filter: none; }
+  .carrrdd .ddetails h1 { margin-bottom: 4px; font-size: 15px; line-height: 1.3; color: #ebd188; }
+  .carrrdd .ddetails .ddescc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; max-height: none; margin: 0; padding: 0; overflow: hidden; opacity: 0.92; font-size: 14px; line-height: 1.4; }
+  .carrrdd.open .ddetails .ddescc { display: block; }
+  .carrrdd .ddetails::after { content: "MORE"; display: inline-block; margin-top: 8px; padding: 6px 15px; border: 1px solid #ebd188; border-radius: 24px; color: #ebd188; font: 0.72rem Arial, sans-serif; letter-spacing: 1px; }
+  .carrrdd.open .ddetails::after { content: "LESS"; }
+
+  /* Do you know */
+  .ca, .information { height: 340px; }
+  .information { transform: translateY(100%) translateY(-78px) translateZ(0); }
+  .ti { display: flex; align-items: center; min-height: 78px; padding: 8px 18px; margin: 0; font-size: 1.05rem; line-height: 1.35; }
+  .descriptionn { height: 250px; margin: 0; padding: 0 18px 10px; font-size: 1rem; }
+
   /* Sunken monuments: picture above the text */
   .Carddd { padding: 18px 18px 22px; }
   .Carddd .inner_part { flex-direction: column; justify-content: flex-start; gap: 18px; }
@@ -172,15 +239,28 @@
     order: -1;
     width: calc(100% + 40px);
     height: auto;
-    aspect-ratio: 1 / 1;
-    margin: 0 -20px 18px;
+    aspect-ratio: 5 / 4;
+    margin: 0 -20px 16px;
     background-position: center 20%;
     clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
   }
-  .preeevv, .nexxtt { top: 42vw; }
+  .preeevv, .nexxtt { top: 33vw; padding: 12px; }
 
-  /* Pharaonic symbols: one full-width card per row */
-  .grid-container { grid-template-columns: 1fr; gap: 20px; }
-  .card-container { height: clamp(360px, 105vw, 500px); }
-  .card .content .heading { font-size: 24px; }
+  /* Pharaonic symbols: three in a row as on a laptop; the one that is tapped opens to full width */
+  .grid-container { grid-template-columns: repeat(3, 1fr); grid-auto-flow: dense; gap: 10px; }
+  .card-container { height: 44vw; }
+  .card-container:has(.card.open) { grid-column: 1 / -1; height: 340px; }
+  .card .content .heading { font-size: 20px; }
+}
+
+/* ---------- Touch screens have no mouse to hover with: home.js adds .open when a card is tapped ---------- */
+@media (hover: none) {
+  .carrrdd:hover { transform: none; }
+  .card:hover .img-content { transform: none; filter: none; }
+  .card:hover:not(.open) .content { opacity: 0; transform: translateY(100%); pointer-events: none; }
+  .card.open .content { opacity: 1; transform: none; pointer-events: auto; }
+}
+@media (hover: none) and (min-width: 701px) {
+  .carrrdd:hover:not(.open) .ddetails { bottom: -100%; }
+  .carrrdd.open .ddetails { bottom: 0; }
 }
